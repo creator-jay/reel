@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { api, year, rating } from '../lib/api.js'
 import MediaGrid from '../components/MediaGrid.jsx'
 import Player from '../components/Player.jsx'
@@ -11,6 +11,13 @@ export default function Movies() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [selected, setSelected] = useState(null)
+
+  const detailRef = useRef(null)
+
+  // The details panel sits above the grid, so bring it into view after a tap.
+  useEffect(() => {
+    if (selected) detailRef.current?.scrollIntoView({ block: 'start' })
+  }, [selected])
 
   useEffect(() => {
     let live = true
@@ -45,13 +52,13 @@ export default function Movies() {
       </form>
 
       {selected && (
-        <section className={styles.detail}>
+        <section ref={detailRef} className={styles.detail}>
           <h2>{selected.title}</h2>
           <div className={styles.meta}>
             {year(selected.release_date)}{rating(selected.vote_average) ? ` · ★ ${rating(selected.vote_average)}` : ''}
           </div>
           {selected.overview && <p className={styles.overview}>{selected.overview}</p>}
-          <Player type="movie" id={selected.id} title={selected.title} />
+          <Player key={selected.id} type="movie" id={selected.id} title={selected.title} />
         </section>
       )}
 

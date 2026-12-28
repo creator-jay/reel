@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { api, year, rating } from '../lib/api.js'
 import MediaGrid from '../components/MediaGrid.jsx'
 import Player from '../components/Player.jsx'
@@ -13,6 +13,13 @@ export default function TV() {
   const [error, setError] = useState('')
   const [show, setShow] = useState(null)
   const [episode, setEpisode] = useState(null)
+
+  const detailRef = useRef(null)
+
+  // The details panel sits above the grid, so bring it into view after a tap.
+  useEffect(() => {
+    if (show) detailRef.current?.scrollIntoView({ block: 'start' })
+  }, [show])
 
   useEffect(() => {
     let live = true
@@ -53,14 +60,14 @@ export default function TV() {
       </form>
 
       {show && (
-        <section className={styles.detail}>
+        <section ref={detailRef} className={styles.detail}>
           <h2>{show.name}</h2>
           <div className={styles.meta}>
             {year(show.first_air_date)}{rating(show.vote_average) ? ` · ★ ${rating(show.vote_average)}` : ''}
           </div>
           {show.overview && <p className={styles.overview}>{show.overview}</p>}
 
-          <SeasonPicker show={show} onPlay={(season, ep) => setEpisode({ season, ep })} />
+          <SeasonPicker key={show.id} show={show} onPlay={(season, ep) => setEpisode({ season, ep })} />
 
           {episode && (
             <Player
