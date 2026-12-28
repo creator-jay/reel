@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { api, year, rating } from '../lib/api.js'
 import MediaGrid from '../components/MediaGrid.jsx'
 import Player from '../components/Player.jsx'
+import Spotlight from '../components/Spotlight.jsx'
 import styles from './Page.module.css'
 
 export default function Movies() {
@@ -61,6 +62,8 @@ export default function Movies() {
           <Player key={selected.id} type="movie" id={selected.id} title={selected.title} />
         </section>
       )}
+
+      {!submitted && !loading && !error && <Spotlight item={items[0]} onSelect={setSelected} />}
 
       <p className={styles.label}>{submitted ? `Results for “${submitted}”` : 'Trending this week'}</p>
       <MediaGrid

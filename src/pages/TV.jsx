@@ -3,6 +3,7 @@ import { api, year, rating } from '../lib/api.js'
 import MediaGrid from '../components/MediaGrid.jsx'
 import Player from '../components/Player.jsx'
 import SeasonPicker from '../components/SeasonPicker.jsx'
+import Spotlight from '../components/Spotlight.jsx'
 import styles from './Page.module.css'
 
 export default function TV() {
@@ -79,6 +80,8 @@ export default function TV() {
           )}
         </section>
       )}
+
+      {!submitted && !loading && !error && <Spotlight item={items[0]} onSelect={pickShow} />}
 
       <p className={styles.label}>{submitted ? `Results for “${submitted}”` : 'Trending this week'}</p>
       <MediaGrid
