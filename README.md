@@ -4,7 +4,7 @@ Discover movies and series, and find where to watch them. Built with React and V
 
 ## Setup
 
-1. Install Node.js 18 or newer.
+1. Install Node.js 20.19 or newer.
 2. Copy `.env.example` to `.env` and add your TMDB read key (free at https://www.themoviedb.org/settings/api).
 3. Run:
 
