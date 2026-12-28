@@ -1,0 +1,40 @@
+:root {
+  --ink: #000000;
+  --panel: rgba(245, 239, 224, 0.06);
+  --line: rgba(245, 239, 224, 0.14);
+  --paper: #f5efe0;
+  --dust: #b9b19a;
+  --accent: #7dd3fc;
+  --on-accent: #00131f;
+  --glass: rgba(255, 255, 255, 0.08);
+  --glass-strong: rgba(12, 13, 18, 0.7);
+  --danger: #ff8a8a;
+  color-scheme: dark;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+button, input, select { font: inherit; color: inherit; }
+a { color: inherit; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+
+h1, h2, h3, h4 { letter-spacing: -0.02em; font-weight: 700; }
+
+img { display: block; max-width: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,17 @@
+.wrap { margin-bottom: 24px; }
+.tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex: 0 0 auto; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); color: var(--dust); font-size: 14px; font-weight: 600; cursor: pointer; }
+.activeTab { background: var(--paper); color: var(--ink); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.ep { text-align: left; padding: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel); cursor: pointer; transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.ep:hover { transform: translateY(-2px); }
+.thumb { aspect-ratio: 16 / 9; background: #111; display: flex; align-items: center; justify-content: center; color: var(--dust); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.epInfo { display: flex; flex-direction: column; padding: 8px 10px; gap: 2px; }
+.epNum { font-size: 11px; color: var(--accent); font-weight: 700; }
+.epName { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.skeleton { aspect-ratio: 16 / 9; border-radius: 14px; background: linear-gradient(90deg, #111 25%, #1c1c1c 50%, #111 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.muted { color: var(--dust); font-size: 14px; }
+@media (max-width: 480px) { .grid { grid-template-columns: repeat(2, 1fr); } }
