@@ -17,7 +17,7 @@ export default function WhereToWatch({ type, id, title }) {
   return (
     <section className={styles.box} aria-live="polite">
       <h3 className={styles.heading}>Where to watch{title ? ` · ${title}` : ''}</h3>
-      <p className={styles.note}>Reel doesn’t play this title yet. Choose a service below.</p>
+      <p className={styles.note}>Reel doesn’t play this title.</p>
 
       {state.loading && <p className={styles.muted}>Checking availability…</p>}
       {state.error && <p className={styles.muted}>Couldn’t load availability. Try again in a moment.</p>}
