@@ -8,8 +8,10 @@ const IMG = 'https://image.tmdb.org/t/p/'
 
 async function get(path, params = {}) {
   if (!KEY) throw new Error('Missing VITE_TMDB_KEY. Add it to your .env file.')
-  const qs = new URLSearchParams({ api_key: KEY, ...params })
-  const res = await fetch(`${BASE}${path}?${qs}`)
+  // TMDB issues two credentials: a short API key and a long read access token (JWT).
+  const isToken = KEY.startsWith('eyJ')
+  const qs = new URLSearchParams(isToken ? params : { api_key: KEY, ...params })
+  const res = await fetch(`${BASE}${path}?${qs}`, isToken ? { headers: { Authorization: `Bearer ${KEY}` } } : undefined)
   if (!res.ok) throw new Error(`TMDB request failed (${res.status})`)
   return res.json()
 }
