@@ -92,3 +92,16 @@
   }
   .tab { flex: 1; flex-direction: column; justify-content: center; gap: 2px; font-size: 11px; min-height: 52px; }
 }
+
+/* Floating glass islands. The header itself has no blur, so the mobile dock can stick to the screen bottom. */
+.marquee { display: none; }
+.header { top: env(safe-area-inset-top, 0px); background: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; justify-content: space-between; }
+.logo, .badge, .nav { background: var(--island); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shine); }
+.logo, .badge { backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
+.logo { padding: 8px 20px; }
+.badge { color: var(--paper); padding: 8px 14px; }
+.nav { backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
+.tab { transition: all 0.45s var(--spring); }
+.tab:active { transform: scale(0.9); }
+.active { box-shadow: 0 0 0 2px var(--accent), 0 0 22px rgba(125, 211, 252, 0.4); }
+.notice code { color: var(--paper); }
