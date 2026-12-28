@@ -1,0 +1,7 @@
+.hero { min-height: clamp(280px, 48vw, 500px); display: flex; align-items: flex-end; padding: 14px; margin-bottom: 28px; border-radius: 34px; background-size: cover; background-position: center; border: 1px solid var(--line); box-shadow: var(--shine); animation: in 0.8s var(--spring) backwards; }
+.island { max-width: 440px; width: 100%; padding: 18px 22px; border-radius: 26px; background: var(--island); border: 1px solid var(--line); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); box-shadow: var(--shine); }
+.island h2 { font-size: clamp(22px, 4vw, 34px); line-height: 1.15; }
+.island p { color: var(--dust); margin: 4px 0 12px; }
+.island button { min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--paper); color: var(--ink); font-weight: 700; cursor: pointer; transition: transform 0.4s var(--spring); }
+.island button:active { transform: scale(0.92); }
+@keyframes in { from { opacity: 0; transform: scale(0.96); } }

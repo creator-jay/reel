@@ -15,3 +15,8 @@
 @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 .muted { color: var(--dust); font-size: 14px; }
 @media (max-width: 480px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+
+.tab { transition: all 0.4s var(--spring); }
+.activeTab { box-shadow: 0 0 0 2px var(--accent); }
+.ep { border-radius: 20px; }
+.epNum { color: var(--paper); }
