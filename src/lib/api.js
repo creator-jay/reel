@@ -41,3 +41,6 @@ export function providersFor(data) {
     link: r.link,
   }
 }
+
+export const list = (path, params) => get(path, params)
+export const full = (type, id) => get(`/${type}/${id}`, { append_to_response: 'videos,credits,similar' })
