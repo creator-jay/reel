@@ -5,6 +5,9 @@ import MediaCard from './components/MediaCard.jsx'
 import Player from './components/Player.jsx'
 import SeasonPicker from './components/SeasonPicker.jsx'
 import Spotlight from './components/Spotlight.jsx'
+import Account from './pages/Account.jsx'
+import { supabase } from './lib/supabase.js'
+import { read, write, setSaved, syncList } from './lib/store.js'
 import s from './App.module.css'
 
 const NAV = [
@@ -16,8 +19,6 @@ const NAV = [
 ]
 const typeOf = (i, t) => t || i.media_type || (i.title ? 'movie' : 'tv')
 const open = (i, t) => { location.hash = `/title/${typeOf(i, t)}/${i.id}` }
-const read = k => { try { return JSON.parse(localStorage.getItem(k)) || [] } catch { return [] } }
-const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch { /* storage blocked */ } }
 const slim = (i, type) => ({ id: i.id, media_type: type, title: i.title, name: i.name, poster_path: i.poster_path, release_date: i.release_date, first_air_date: i.first_air_date, vote_average: i.vote_average })
 
 function useLoad(fn, key) {
@@ -107,10 +108,11 @@ function Search() {
 
 function Title({ type, id }) {
   const { data: d, error } = useLoad(() => full(type, id), `${type}:${id}`)
-  const [saved, setSaved] = useState(() => read('reel:list').some(i => i.id === Number(id) && i.media_type === type))
+  const [saved, mark] = useState(() => read('reel:list').some(i => i.id === Number(id) && i.media_type === type))
   const [trailer, setTrailer] = useState(false)
   const [episode, setEpisode] = useState(null)
   const [copied, setCopied] = useState(false)
+  const [problem, setProblem] = useState('')
   useEffect(() => {
     if (!d) return
     document.title = `${d.title || d.name} · Reel`
@@ -122,9 +124,8 @@ function Title({ type, id }) {
   const name = d.title || d.name
   const video = d.videos?.results.find(v => v.site === 'YouTube' && v.type === 'Trailer')
   const toggle = () => {
-    const rest = read('reel:list').filter(i => !(i.id === d.id && i.media_type === type))
-    write('reel:list', saved ? rest : [slim(d, type), ...rest])
-    setSaved(!saved)
+    mark(!saved)
+    setSaved(slim(d, type), !saved).catch(() => setProblem('Saved on this device only. Your account couldn’t be updated.'))
   }
   const share = () => (navigator.share
     ? navigator.share({ title: name, url: location.href })
@@ -141,6 +142,7 @@ function Title({ type, id }) {
         <button className={s.action} onClick={toggle} aria-pressed={saved}>{saved ? '✓ In My List' : '+ My List'}</button>
         <button className={s.action} onClick={share}>{copied ? 'Link copied' : 'Share'}</button>
       </div>
+      {problem && <Note>{problem}</Note>}
       {trailer && <iframe className={s.video} src={`https://www.youtube-nocookie.com/embed/${video.key}`} title={`${name} trailer`} allow="fullscreen; encrypted-media; picture-in-picture" />}
       {type === 'movie' ? <Player type={type} id={d.id} title={name} /> : (
         <>
@@ -169,7 +171,7 @@ const About = () => (
   <>
     <h1 className={s.heading}>About and privacy</h1>
     <p>Reel helps you discover movies and series and find where to watch them. It plays only titles it has permission to show.</p>
-    <p>My List and Recently viewed are saved in your browser only. TMDB and embedded video players receive normal web requests and apply their own privacy policies.</p>
+    <p>Recently viewed stays in your browser. My List does too, unless you sign in: then your email and saved titles are stored with Supabase. TMDB and embedded video players receive normal web requests and apply their own privacy policies.</p>
   </>
 )
 
@@ -180,13 +182,25 @@ export default function App() {
     addEventListener('hashchange', change)
     return () => removeEventListener('hashchange', change)
   }, [])
+  const [user, setUser] = useState(null)
+  const [synced, setSynced] = useState(0)
+  const [syncError, setSyncError] = useState('')
+  useEffect(() => {
+    if (!supabase) return
+    const { data } = supabase.auth.onAuthStateChange((_, session) => setUser(session?.user || null))
+    return () => data.subscription.unsubscribe()
+  }, [])
+  useEffect(() => {
+    if (user) syncList().then(() => { setSynced(n => n + 1); setSyncError('') }).catch(() => setSyncError('Couldn’t sync My List with your account.'))
+  }, [user?.id])
   const [page = '', type, id] = hash.replace(/^#\/?/, '').split('/')
   const pages = {
     '': <Home />,
     movies: <Browse key="m" type="movie" />,
     series: <Browse key="t" type="tv" />,
     search: <Search />,
-    list: <MyList />,
+    list: <MyList key={synced} />,
+    account: <Account user={user} />,
     about: <About />,
     title: <Title key={`${type}${id}`} type={type} id={id} />,
   }
@@ -203,10 +217,11 @@ export default function App() {
         </nav>
       </header>
       <main className={s.main}>
+        {syncError && <Note>{syncError}</Note>}
         {pages[page] || <Note>Page not found. <a href="#/">Go home</a></Note>}
       </main>
       <footer className={s.footer}>
-        <p>© {new Date().getFullYear()} Reel · <a href="#/about">About and privacy</a></p>
+        <p>© {new Date().getFullYear()} Reel · <a href="#/account">{user ? 'Account' : 'Sign in'}</a> · <a href="#/about">About and privacy</a></p>
         <p>This product uses the TMDB API but is not endorsed or certified by TMDB. Availability data from JustWatch.</p>
       </footer>
     </div>
