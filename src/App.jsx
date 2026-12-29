@@ -173,6 +173,9 @@ const About = () => (
     <p>Reel helps you discover movies and series and find where to watch them. It plays only titles it has permission to show.</p>
     <p>Recently viewed stays in your browser. My List does too, unless you sign in: then your email and saved titles are stored with Supabase. Our data and video providers receive normal web requests and apply their own privacy policies.</p>
     <h2 className={s.heading}>Credits</h2>
+    <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">
+      <img src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_square_2-d537fb228cf3ded904ef09b136fe3fec72548ebc1fea3fbbd1ad9e36364db38b.svg" alt="TMDB logo" width="80" />
+    </a>
     <p className={s.muted}>This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability by JustWatch.</p>
   </>
 )
