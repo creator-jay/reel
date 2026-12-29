@@ -171,7 +171,9 @@ const About = () => (
   <>
     <h1 className={s.heading}>About and privacy</h1>
     <p>Reel helps you discover movies and series and find where to watch them. It plays only titles it has permission to show.</p>
-    <p>Recently viewed stays in your browser. My List does too, unless you sign in: then your email and saved titles are stored with Supabase. TMDB and embedded video players receive normal web requests and apply their own privacy policies.</p>
+    <p>Recently viewed stays in your browser. My List does too, unless you sign in: then your email and saved titles are stored with Supabase. Our data and video providers receive normal web requests and apply their own privacy policies.</p>
+    <h2 className={s.heading}>Credits</h2>
+    <p className={s.muted}>This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability by JustWatch.</p>
   </>
 )
 
@@ -222,8 +224,7 @@ export default function App() {
       </main>
       <footer className={s.footer}>
         <p>© {new Date().getFullYear()} Reel · <a href="#/account">{user ? 'Account' : 'Sign in'}</a> · <a href="#/about">About and privacy</a></p>
-        <p>This product uses the TMDB API but is not endorsed or certified by TMDB. Availability data from JustWatch.</p>
-      </footer>
+              </footer>
     </div>
   )
 }

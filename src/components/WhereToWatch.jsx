@@ -33,13 +33,12 @@ export default function WhereToWatch({ type, id, title }) {
           <Group label="Buy" items={state.data.buy} />
           {state.data.link && (
             <a className={styles.link} href={state.data.link} target="_blank" rel="noopener noreferrer">
-              Full list on JustWatch
+              See all options
             </a>
           )}
         </>
       )}
 
-      <p className={styles.attr}>Availability data from TMDB and JustWatch.</p>
     </section>
   )
 }
